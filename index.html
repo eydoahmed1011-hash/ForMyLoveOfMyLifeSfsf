@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لـ صفصف قلبي</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:ital@1&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdf8f5;
+            --primary-brown: #a67c52;
+            --light-brown: #d8c3a5;
+            --dark-brown: #5c4033;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf8f5 0%, #e8d8c8 100%);
+            color: var(--dark-brown);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(166, 124, 82, 0.15);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 850px;
+        }
+
+        /* Top Bar info (Eyad & Sfsf) */
+        .top-bar {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            opacity: 0.8;
+        }
+        .top-left, .top-right {
+            direction: ltr;
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(rgba(253, 248, 245, 0.75), rgba(253, 248, 245, 0.75)), url('hero_bg.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .handwriting {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.2rem;
+            color: var(--dark-brown);
+            margin-bottom: 1.5rem;
+            animation: fadeIn 1.8s ease;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--dark-brown);
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .music-player {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-brown);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: fadeIn 2s ease;
+        }
+
+        .music-player:hover {
+            transform: scale(1.05);
+        }
+
+        /* Message Section (2nd Page) - WITH TONS OF HEARTS IN BG */
+        .message-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            /* هنا دمجنا صورة القلوب hearts.jpg عشان تتكرر كتير ورا الكلام مع طبقة بيضاء ناعمة للحفاظ على وضوح النص */
+            background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)), url('hearts.jpg') repeat !important;
+            background-size: 130px !important; /* حجم مناسب عشان يظهر قلوب كتير ورا بعض */
+        }
+
+        .romantic-text {
+            font-size: 1.35rem;
+            line-height: 2.2;
+            text-align: justify;
+            text-align-last: center;
+        }
+
+        .highlight {
+            color: var(--primary-brown);
+            font-weight: 800;
+        }
+
+        /* Reusable Style for New Added Images - FULL VIEW NO CROP */
+        .section-img {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            margin: 2.5rem auto 1rem auto;
+            border-radius: 15px;
+            border: 3px solid var(--bg-color);
+            box-shadow: 0 10px 30px rgba(166, 124, 82, 0.2);
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Reasons Section */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .reason-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.8rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(166, 124, 82, 0.2);
+        }
+
+        .reason-card i {
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .date-box {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .date-box h3 {
+            font-size: 2.2rem;
+            color: var(--primary-brown);
+            font-family: 'Amiri', serif;
+        }
+
+/* Eyes Section */
+.eyes-section {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.image-frame {
+    width: 100%;
+    max-width: 750px; 
+    height: auto; 
+    margin: 2rem auto;
+    border-radius: 20px;
+    padding: 8px;
+    background: linear-gradient(45deg, var(--primary-brown), var(--light-brown));
+    box-shadow: 0 12px 40px rgba(166, 124, 82, 0.3);
+    display: flex;
+    position: relative; /* مهمة جداً عشان القلوب تثبت في أركان الصورة */
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto; 
+    object-fit: contain; 
+    border-radius: 15px;
+    border: 3px solid var(--bg-color);
+}
+
+/* القلوب المتحركة حول عينيها */
+.corner-heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 2.5rem;
+    z-index: 10;
+    animation: heartPulse 1.2s infinite alternate ease-in-out;
+}
+.ch-tl { top: -15px; left: -15px; }
+.ch-tr { top: -15px; right: -15px; }
+.ch-bl { bottom: -15px; left: -15px; }
+.ch-br { bottom: -15px; right: -15px; }
+
+@keyframes heartPulse {
+    from { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255,77,109,0.4)); }
+    to { transform: scale(1.2); filter: drop-shadow(0 0 10px rgba(255,77,109,0.8)); }
+}
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(166, 124, 82, 0.1);
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 1. تنسيق العداد وصندوق الأسباب */
+        .love-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 4rem auto;
+            max-width: 1000px;
+            padding: 0 1rem;
+        }
+        .love-card {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        .time-box {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 10px 15px;
+            border-radius: 12px;
+            min-width: 70px;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.3);
+        }
+        .time-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-brown);
+        }
+        .time-box label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            color: var(--dark-brown);
+        }
+        .reason-text {
+            font-size: 1.15rem;
+            min-height: 60px;
+            margin: 1.5rem 0;
+            font-weight: bold;
+            color: var(--dark-brown);
+            transition: opacity 0.3s ease;
+        }
+        .love-btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .love-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        /* 2. مشغل الموسيقى العائم */
+        .music-disk {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: #222;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .music-disk i { color: #ff4d6d; font-size: 1.6rem; }
+        .music-disk:hover { transform: scale(1.1); }
+        .music-disk.playing {
+            animation: spinDisk 3s linear infinite;
+        }
+        @keyframes spinDisk { 100% { transform: rotate(360deg); } }
+
+        /* 3. القلوب المتطايرة عند الضغط */
+        .floating-heart {
+            position: absolute;
+            color: #ff4d6d;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 9999;
+        }
+        @keyframes floatUp {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%, -120px) scale(1.2); opacity: 0; }
+        }
+       /* شريط التنقل الزجاجي ستايل iOS */
+.ios-navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 40px;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 12px 35px rgba(166, 124, 82, 0.15);
+}
+
+.nav-item {
+    color: var(--dark-brown);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transform: translateY(-1px);
+}
+
+/* تفعيل السكرول الناعم للموقع كله */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+    </style>
+  /* Dark Blue Theme */
+body { 
+    background: #0A192F; 
+    color: #FFFFFF; 
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 25px;
+    margin: 20px 0;
+    transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating Hearts */
+.heart-particle {
+    position: fixed;
+    top: -10px;
+    color: #ff4d6d;
+    font-size: 20px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1000;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</head>
+<body>
+   <nav class="ios-navbar">
+        <a href="#hero" class="nav-item active">الرئيسية</a>
+        <a href="#story" class="nav-item">حكايتنا</a>
+        <a href="#eyes" class="nav-item">عيونك</a>
+        <a href="#counter" class="nav-item">عدادنا</a>
+    </nav>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="elissa_song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hero Section -->
+    <header id="hero">
+      
+
+        <h1>يا صفصف قلبي</h1>
+        <p class="handwriting">هديه مني ليكي عشان انتي معايا في حياتي ❤️🧸</p>
+        <p class="subtitle">إلى أجمل صدفة في حياتي، إلى روحي وعمري...</p>
+        
+        <div class="music-player" onclick="toggleMusic()">
+            <i class="fas fa-play" id="musicIcon"></i>
+            <span id="musicText">شغلي الأغنية يا روحي</span>
+        </div>
+    </header>
+
+    <!-- Big Message Section (With Pictures & Hearts Background Pattern) -->
+    <section class="message-section glass-card reveal">
+        <h2><i class="fas fa-heart" style="color: #d9534f;"></i> رسالة من قلبي <i class="fas fa-heart" style="color: #d9534f;"></i></h2>
+        <br>
+        <p class="romantic-text">
+            يا صفصف يا قلبي، وروح قلبي، وحياتي وكل حاجة ليا في الدنيا دي. أنا بحبك أوي يا صفصف وبموت فيكي. دايماً بتمنى لك كل الخير من قلبي وربنا يخليكي ليا وميحرمنيش منك أبداً. إنتي والله العظيم <span class="highlight">أكبر وأجمل نعمة</span> ربنا رزقني بيها، وبجد أنا أسعد إنسان في الدنيا عشان إنتي في حياتي. 
+            <br><br>
+            إنتي الوحيدة اللي بتفهميني، والوحيدة اللي بتعرف إزاي تفرحني وتخطف قلبي بكلمة. وجودك جنبي بيطمني، وضحكتك بتنور دنيتي. لما ببصلك بحس إن الدنيا كلها بتضحكلي. أنا بجد مش متخيل حياتي من غيرك يا أحلى وأغلى حاجة حصلتلي. إنتي عوضي الحلو وفرحة أيامي الجاية كلها.
+        </p>
+        <!-- الصورة الأولى: discoverourworld.jpg -->
+        <img src="discoverourworld.jpg" class="section-img" alt="Discover Our World">
+    </section>
+
+    <!-- Why I Love You Section -->
+    <section class="glass-card reveal">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-brown);">أنا بحب فيكي إيه؟ بحب كل حاجة! بس بالذات...</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <i class="fas fa-star"></i>
+                <h3>جمالك</h3>
+                <p>جمالك اللي ملوش زي وبيخطف عيني من وسط ألف حد.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-eye"></i>
+                <h3>عيونك.. يا لهوي على عيونك!</h3>
+                <p>عيونك دي حكاية تانية، بسرح فيها وبنسى الدنيا كلها.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>حنيتك</h3>
+                <p>طيبة قلبك وحنيتك اللي بتدفي روحي وتطمني.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-comment-dots"></i>
+                <h3>طريقتك في الكلام</h3>
+                <p>بتسحرني طريقتك وانتي بتتكلمي معايا في أي حاجة.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-music"></i>
+                <h3>صوتك</h3>
+                <p>صوتك ده الدوا بتاعي، بيريح قلبي ويعدل مزاجي.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-kiss-wink-heart"></i>
+                <h3>دلعك ورقتك</h3>
+                <p>مفيش في رقتك ولا حلاوتك وانتي بتتدلعي عليا.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>لما بتناديلي</h3>
+                <p>الطريقة اللي بتناديلي بيها بتخلي قلبي يدق بسرعة.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-people-carry"></i>
+                <h3>دعمك ليا</h3>
+                <p>وقفتك جنبي دايماً وإحساسي إنك في ضهري بالدنيا كلها.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section (With Picture 2) -->
+    <section class="glass-card reveal">
+        <h2 style="text-align: center; color: var(--primary-brown); margin-bottom: 1rem;">أهم تواريخ في عمري</h2>
+        <div class="timeline">
+            <div class="date-box">
+                <i class="fas fa-calendar-day" style="font-size: 2.2rem; color: #a67c52;"></i>
+                <h3>22 سبتمبر 2025</h3>
+                <p>أول يوم عرفنا فيه بعض، اليوم اللي دنيتي نورت فيه.</p>
+            </div>
+            <div class="date-box">
+                <i class="fas fa-ring" style="font-size: 2.2rem; color: #a67c52;"></i>
+                <h3>31 مارس 2026</h3>
+                <p>اليوم اللي بقينا فيه لبعض رسمي، أسعد يوم في حياتي.</p>
+            </div>
+        </div>
+        <!-- الصورة الثانية: holdhands.jpg -->
+        <img src="holdhands.jpg" class="section-img" alt="Holding Hands">
+    </section>
+
+    <!-- New Custom Section (With Picture 3) -->
+    <section id="story" class="glass-card reveal" style="text-align: center;">
+        <h2 style="color: var(--primary-brown);">حكايتنا لسه في أولها... 🏃‍♂️❤️</h2>
+        <p style="margin-top: 0.5rem; font-size: 1.1rem;">وكل خطوة بنمشيها سوا بتخليني متأكد إنك أحلى وأجمل قرار أخدته في حياتي كلها.</p>
+        <!-- الصورة الثالثة: running.jpg -->
+        <img src="running.jpg" class="section-img" alt="Running Together">
+    </section>
+
+    <!-- Her Eyes Image Section -->
+    <section id="eyes" class="eyes-section glass-card reveal">
+        <h2>عشان قولتلك عيونك بتسحرني...</h2>
+        <p>بصي في المراية، أو بصي هنا عشان تشوفي أجمل عيون في الكون.</p>
+        
+        <div class="image-frame">
+            <i class="fas fa-heart corner-heart ch-tl"></i>
+        <i class="fas fa-heart corner-heart ch-tr"></i>
+        <i class="fas fa-heart corner-heart ch-bl"></i>
+        <i class="fas fa-heart corner-heart ch-br"></i>
+            <img src="her_eyes.jpg" alt="عيون صفصف">
+        </div>
+    </section>
+<div class="music-disk" id="musicDisk" onclick="toggleMusic()">
+        <i class="fas fa-compact-disc"></i>
+    </div>
+
+    <div id="counter" class="love-container">
+        <div class="love-card glass-card reveal">
+            <h2>حكايتنا مستمرة بقالها... 💖</h2>
+            <div class="countdown-timer" id="loveTimer">
+                <div class="time-box"><span id="days">00</span><label>يوم</label></div>
+                <div class="time-box"><span id="hours">00</span><label>ساعة</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>دقيقة</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>ثانية</label></div>
+            </div>
+        </div>
+
+        <div class="love-card glass-card reveal">
+            <h2>ليه بحبك؟... ✨</h2>
+            <p class="reason-text" id="reasonText">اضغطي على الزرار عشان تشوفي سبب من ملايين الأسباب...</p>
+            <button class="love-btn" onclick="nextReason()">سبب جديد 💌</button>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 2.5rem; background: rgba(166, 124, 82, 0.1); margin-top: 4rem;">
+        <h3>بحبك يا صفصف ❤️</h3>
+        <p style="font-size: 1.25rem; margin: 15px 0; font-weight: 600; color: var(--dark-brown);">روح قلبي حاولت اني اعملك موقع جميل ويارب يعجبك</p>
+        <p style="opacity: 0.8; font-size: 0.95rem;">من إياد، بكل الحب اللي في الدنيا.</p>
+    </footer>
+
+    <!-- JavaScript for Music and Scroll Animations -->
+    <script>
+        let isPlaying = false;
+        const audio = document.getElementById("bgMusic");
+        const musicIcon = document.getElementById("musicIcon");
+        const musicText = document.getElementById("musicText");
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.classList.remove("fa-pause");
+                musicIcon.classList.add("fa-play");
+                musicText.innerText = "شغلي الأغنية يا روحي";
+            } else {
+                audio.play();
+                musicIcon.classList.remove("fa-play");
+                musicIcon.classList.add("fa-pause");
+                musicText.innerText = "الأغنية شغالة...";
+            }
+            isPlaying = !isPlaying;
+        }
+// ==========================================
+// إضافات العداد، الأسباب، والقلوب المتطايرة
+// ==========================================
+
+// 1. حساب عداد الحب بالثانية من يوم الارتباط (31 مارس 2026)
+const startDate = new Date("2026-03-31T00:00:00");
+function updateTimer() {
+    const now = new Date();
+    const diff = now - startDate;
+    
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    
+    document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+    document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+    document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+    document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+// 2. رسائل وأسباب الحب لـ صفصف
+const reasons = [
+    "علشان ضحكتك بتنور دنيتي وبتخليني مبسوط من كل قلبي.",
+    "علشان إنتي الوحيدة اللي بتفهمني وتستحمليني من غير ما أتكلم.",
+    "علشان وجودك جنبي بيطمني وبيحسسني إن الدنيا لسه جميلة وعوضها حلو.",
+    "علشان عيونك فيها سحر بيخطف قلبي وعقلي كل ما أبص فيها.",
+    "علشان إنتي أكبر وأجمل نعمة ربنا رزقني بيها في حياتي كلها.",
+    "علشان طيبة قلبك وحنيتك اللي مش موجود زيها في الكون كله."
+];
+function nextReason() {
+    const textEl = document.getElementById("reasonText");
+    textEl.style.opacity = 0;
+    setTimeout(() => {
+        const randomReason = reasons[Math.floor(Math.random() * reasons.length)];
+        textEl.innerText = randomReason;
+        textEl.style.opacity = 1;
+    }, 300);
+}
+
+// 3. مزامنة حركة الديسك العائم مع تشغيل الأغنية تلقائياً
+const disk = document.getElementById("musicDisk");
+if (audio) {
+    audio.addEventListener('play', () => disk.classList.add("playing"));
+    audio.addEventListener('pause', () => disk.classList.remove("playing"));
+}
+
+// 4. أنيميشن القلوب المتطايرة عند الضغط بالماوس أو اللمس
+document.addEventListener("click", function(e) {
+    if(e.target.tagName === 'BUTTON' || e.target.closest('#musicDisk')) return;
+    
+    for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("i");
+        heart.className = "fas fa-heart floating-heart";
+        
+        const offsetX = (Math.random() - 0.5) * 40;
+        const offsetY = (Math.random() - 0.5) * 40;
+        
+        heart.style.left = (e.pageX + offsetX) + "px";
+        heart.style.top = (e.pageY + offsetY) + "px";
+        
+        const size = Math.random() * 15 + 12;
+        heart.style.fontSize = size + "px";
+        heart.style.animationDuration = (Math.random() * 0.4 + 0.7) + "s";
+        
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 1000);
+    }
+});
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+        // نظام الـ Active Menu الذكي
+const sections = document.querySelectorAll('#hero, #story, #eyes, #counter');
+const navItems = document.querySelectorAll('.nav-item');
+
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= (sectionTop - 150)) {
+            current = section.getAttribute('id');
+        }
+    });
+
+    navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href').slice(1) === current) {
+            item.classList.add('active');
+        }
+    });
+});
+    </script>
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️';
+        heart.className = 'heart-particle';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => { heart.remove(); }, 7000);
+    }
+    setInterval(createHeart, 800);
+    
+</script>
+</body>
+</html>
